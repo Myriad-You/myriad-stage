@@ -53,6 +53,12 @@ test('every driver value the stage sets is one the player has, at rest within it
   for (const id of ['content', 'tender', 'shy', 'worried', 'surprised', 'puzzled', 'smug', 'teasing', 'pout', 'focused', 'dreamy', 'sleepy', 'excited', 'humming']) assert.ok(Object.keys(faceDriver(id)).length, id)
 })
 
+test('every expression at once lifts the body no further than 1: the player draws more than that as asked', () => {
+  const lifts = [...all.drivers.values()].map((d) => d.bodyLift ?? 0)
+  assert.ok(lifts.some((v) => v > 0))
+  assert.ok(lifts.reduce((sum, v) => sum + Math.max(0, v), 0) <= 1 && lifts.reduce((sum, v) => sum + Math.min(0, v), 0) >= -1)
+})
+
 test('a package offers the expressions it has the drawings for', () => {
   const plain = figureExpressions(new Set(['face', 'mouth']), { L: [], R: [] }).list.map((e) => e.id)
   for (const id of ['shy', 'angry', 'sad', 'surprised', 'confused', 'proud']) assert.ok(plain.includes(id), id)
